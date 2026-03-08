@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoMind — AI Human Persona Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="neural-canvas"></canvas>
+    <div id="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">ECHO<span class="logo-accent">MIND</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">ABOUT</a>
+                <a href="#usecases" class="nav-link">USE CASES</a>
+                <a href="#architecture" class="nav-link">PIPELINE</a>
+                <a href="#demo" class="nav-link">DEMO</a>
+                <a href="#founder" class="nav-link">FOUNDER</a>
+            </div>
+            <a href="#demo" class="nav-cta">LAUNCH DEMO ↗</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>ENGINEERING HUMAN INTELLIGENCE</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">WE DON'T BUILD</span>
+                <span class="title-line title-gradient">CHATBOTS.</span>
+                <span class="title-line title-sub">WE CLONE HUMANS.</span>
+            </h1>
+            <p class="hero-description">
+                EchoMind ingests everything a person has ever said, written, or taught —
+                videos, lectures, speeches, research papers, books, conference talks — and
+                constructs a <strong>living AI persona</strong> that thinks, speaks, and responds
+                <em>exactly</em> like that human. Indistinguishable. Uncanny. Real.
+            </p>
+            <div class="hero-actions">
+                <a href="#demo" class="btn btn-primary">
+                    <span class="btn-text">EXPERIENCE IT</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="#pipeline" class="btn btn-secondary">
+                    <span class="btn-text">SEE THE ARCHITECTURE</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="brain-container">
+                <div class="brain-ring ring-1"></div>
+                <div class="brain-ring ring-2"></div>
+                <div class="brain-ring ring-3"></div>
+                <div class="brain-core">
+                    <div class="core-pulse"></div>
+                    <span class="core-icon">🧠</span>
+                </div>
+                <div class="brain-particles">
+                    <span class="particle p1"></span>
+                    <span class="particle p2"></span>
+                    <span class="particle p3"></span>
+                    <span class="particle p4"></span>
+                    <span class="particle p5"></span>
+                    <span class="particle p6"></span>
+                    <span class="particle p7"></span>
+                    <span class="particle p8"></span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>SCROLL TO EXPLORE</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// WHAT IS ECHOMIND</span>
+                <h2 class="section-title">Not an assistant. Not a chatbot.<br><span class="gradient-text">A digital replica of a real human.</span></h2>
+                <p class="section-subtitle">Feed it everything a person has ever produced — and talk to their AI twin as if they were sitting right in front of you.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">🎥</div>
+                    <h3>Ingest Everything</h3>
+                    <p>Videos, lectures, conference talks, podcasts, speeches, interviews, books, research papers, articles — any form of a person's intellectual output becomes training data.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🧬</div>
+                    <h3>Clone the Mind</h3>
+                    <p>We fine-tune frontier LLMs to replicate the person's thought patterns, reasoning style, vocabulary, analogies, and domain expertise. The model <em>thinks</em> like them.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🗣️</div>
+                    <h3>Clone the Voice</h3>
+                    <p>Neural voice synthesis replicates their exact voice, tone, pace, and speech mannerisms. 30 seconds of audio is all we need. The result is uncanny.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">👤</div>
+                    <h3>Become the Persona</h3>
+                    <p>The final AI persona is indistinguishable from talking to the real human. Same knowledge, same voice, same style. Available 24/7, infinitely scalable.</p>
+                </div>
+            </div>
+            <div class="data-sources">
+                <div class="data-sources-label">DATA SOURCES WE INGEST</div>
+                <div class="data-sources-grid">
+                    <div class="data-chip"><span>🎬</span> Lecture Videos</div>
+                    <div class="data-chip"><span>🎤</span> Speeches</div>
+                    <div class="data-chip"><span>🎙️</span> Podcast Episodes</div>
+                    <div class="data-chip"><span>📄</span> Research Papers</div>
+                    <div class="data-chip"><span>📚</span> Books & Chapters</div>
+                    <div class="data-chip"><span>🎪</span> Conference Talks</div>
+                    <div class="data-chip"><span>💬</span> Interviews</div>
+                    <div class="data-chip"><span>📝</span> Blog Posts & Articles</div>
+                    <div class="data-chip"><span>🐦</span> Public Social Posts</div>
+                    <div class="data-chip"><span>📑</span> Whitepapers</div>
+                    <div class="data-chip"><span>🎓</span> Course Materials</div>
+                    <div class="data-chip"><span>📺</span> Webinars</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="section usecases" id="usecases">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// USE CASES</span>
+                <h2 class="section-title">One technology.<br><span class="gradient-text">Infinite possibilities.</span></h2>
+                <p class="section-subtitle">From education to R&D to pitch preparation — EchoMind transforms how humanity interacts with knowledge and expertise.</p>
+            </div>
+            <div class="usecases-grid">
+                <!-- Use Case 1: Education -->
+                <div class="usecase-card large">
+                    <div class="usecase-header">
+                        <div class="usecase-icon-wrap">
+                            <span class="usecase-icon">🎓</span>
+                        </div>
+                        <span class="usecase-tag">EDUCATION</span>
+                    </div>
+                    <h3>The Professor Who Never Sleeps</h3>
+                    <p>Clone any professor's teaching persona from their lecture recordings. Students can ask doubts at 3 AM before exams and hear the professor explain in their own voice, with their own examples and analogies. Every student gets a personal tutor that IS their professor.</p>
+                    <div class="usecase-example">
+                        <div class="example-label">SCENARIO</div>
+                        <div class="example-text">"Clone Prof. Sharma's 200+ hours of DSA lectures → Students talk to AI Prof. Sharma anytime, anywhere"</div>
+                    </div>
+                </div>
+
+                <!-- Use Case 2: R&D Expert Teams -->
+                <div class="usecase-card featured">
+                    <div class="usecase-header">
+                        <div class="usecase-icon-wrap">
+                            <span class="usecase-icon">🔬</span>
+                        </div>
+                        <span class="usecase-tag">R&D / RESEARCH</span>
+                    </div>
+                    <h3>A Team of World-Class Experts. All AI.</h3>
+                    <p>Solving a complex, multi-disciplinary problem? Build a virtual dream team. Clone the world's top experts in each relevant field — each model trained on one expert's complete body of work. Then let them collaborate, debate, and synthesize solutions.</p>
+                    <div class="usecase-scenario">
+                        <div class="scenario-label">EXAMPLE: SOLVING A FUSION ENERGY CHALLENGE</div>
+                        <div class="scenario-team-grid">
+                            <div class="expert-card">
+                                <div class="expert-icon-circle"><span>⚛️</span></div>
+                                <div class="expert-info">
+                                    <div class="expert-name">Plasma Physics Expert</div>
+                                    <div class="expert-data">50+ papers · 30 conference talks</div>
+                                </div>
+                                <div class="expert-status-dot"></div>
+                            </div>
+                            <div class="expert-card">
+                                <div class="expert-icon-circle"><span>🔧</span></div>
+                                <div class="expert-info">
+                                    <div class="expert-name">Materials Science Expert</div>
+                                    <div class="expert-data">3 books · 80+ research papers</div>
+                                </div>
+                                <div class="expert-status-dot"></div>
+                            </div>
+                            <div class="expert-card">
+                                <div class="expert-icon-circle"><span>🧮</span></div>
+                                <div class="expert-info">
+                                    <div class="expert-name">Computational Modeling Expert</div>
+                                    <div class="expert-data">Lectures · Code · Publications</div>
+                                </div>
+                                <div class="expert-status-dot"></div>
+                            </div>
+                            <div class="expert-card">
+                                <div class="expert-icon-circle"><span>⚡</span></div>
+                                <div class="expert-info">
+                                    <div class="expert-name">Energy Systems Engineer</div>
+                                    <div class="expert-data">Patents · Whitepapers · Keynotes</div>
+                                </div>
+                                <div class="expert-status-dot"></div>
+                            </div>
+                        </div>
+                        <div class="scenario-result">
+                            <div class="result-arrow">→</div>
+                            <p>Each AI persona contributes domain-specific expertise. Together, they form a <strong>synthetic expert panel</strong> that operates 24/7, never forgets, and spans disciplines no single researcher could master.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Use Case 3: Shark Tank / Pitch Practice -->
+                <div class="usecase-card featured">
+                    <div class="usecase-header">
+                        <div class="usecase-icon-wrap shark-icon-wrap">
+                            <span class="usecase-icon">🦈</span>
+                        </div>
+                        <span class="usecase-tag shark-tag">PITCH PREPARATION</span>
+                    </div>
+                    <h3>Practice Your Pitch Against AI Sharks</h3>
+                    <p>Preparing for Shark Tank India, investor meetings, or high-stakes interviews? Build AI personas of the people you'll face. Each persona is trained on their public talks, interviews, investment patterns, and domain preferences — so you know exactly what to expect.</p>
+                    <div class="usecase-scenario">
+                        <div class="scenario-label">EXAMPLE: SHARK TANK INDIA PITCH PREP</div>
+                        <div class="shark-tank-grid">
+                            <div class="shark-card">
+                                <div class="shark-card-glow"></div>
+                                <div class="shark-top">
+                                    <div class="shark-avatar-ring">
+                                        <div class="shark-avatar-inner">🦈</div>
+                                        <div class="shark-status-dot"></div>
+                                    </div>
+                                    <div class="shark-title">
+                                        <div class="shark-name">Shark A</div>
+                                        <div class="shark-role">Tech Investor</div>
+                                    </div>
+                                </div>
+                                <div class="shark-details">
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">🎯</span>
+                                        <span class="shark-detail-text">Scalability, unit economics, tech moats</span>
+                                    </div>
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">📊</span>
+                                        <span class="shark-detail-text">100+ pitch episodes, interviews, keynotes</span>
+                                    </div>
+                                </div>
+                                <div class="shark-badge">AI PERSONA READY</div>
+                            </div>
+                            <div class="shark-card">
+                                <div class="shark-card-glow"></div>
+                                <div class="shark-top">
+                                    <div class="shark-avatar-ring">
+                                        <div class="shark-avatar-inner">🦈</div>
+                                        <div class="shark-status-dot"></div>
+                                    </div>
+                                    <div class="shark-title">
+                                        <div class="shark-name">Shark B</div>
+                                        <div class="shark-role">Brand Builder</div>
+                                    </div>
+                                </div>
+                                <div class="shark-details">
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">🎯</span>
+                                        <span class="shark-detail-text">Brand story, market size, consumer insight</span>
+                                    </div>
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">📊</span>
+                                        <span class="shark-detail-text">TV appearances, podcasts, social media</span>
+                                    </div>
+                                </div>
+                                <div class="shark-badge">AI PERSONA READY</div>
+                            </div>
+                            <div class="shark-card">
+                                <div class="shark-card-glow"></div>
+                                <div class="shark-top">
+                                    <div class="shark-avatar-ring">
+                                        <div class="shark-avatar-inner">🦈</div>
+                                        <div class="shark-status-dot"></div>
+                                    </div>
+                                    <div class="shark-title">
+                                        <div class="shark-name">Shark C</div>
+                                        <div class="shark-role">Operations Expert</div>
+                                    </div>
+                                </div>
+                                <div class="shark-details">
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">🎯</span>
+                                        <span class="shark-detail-text">Supply chain, margins, execution speed</span>
+                                    </div>
+                                    <div class="shark-detail-row">
+                                        <span class="shark-detail-icon">📊</span>
+                                        <span class="shark-detail-text">Books, conference talks, case studies</span>
+                                    </div>
+                                </div>
+                                <div class="shark-badge">AI PERSONA READY</div>
+                            </div>
+                        </div>
+                        <div class="scenario-result shark-result">
+                            <div class="result-arrow">→</div>
+                            <p>Pitch to each AI shark individually, get grilled on their domain, refine your answers, and walk into the real room <strong>fully prepared</strong> — knowing every shark's blind spots and priorities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2x2 Grid for smaller use cases -->
+                <div class="usecases-grid-2x2">
+                    <!-- Use Case 4: Legacy -->
+                    <div class="usecase-card">
+                        <div class="usecase-header">
+                            <div class="usecase-icon-wrap">
+                                <span class="usecase-icon">🕊️</span>
+                            </div>
+                            <span class="usecase-tag">LEGACY PRESERVATION</span>
+                        </div>
+                        <h3>Immortalize Knowledge</h3>
+                        <p>Preserve the wisdom of aging scientists, leaders, and domain experts before it's lost forever. Future generations can converse with their AI personas and access decades of experience in real-time dialogue.</p>
+                    </div>
+
+                    <!-- Use Case 5: Corporate Training -->
+                    <div class="usecase-card">
+                        <div class="usecase-header">
+                            <div class="usecase-icon-wrap">
+                                <span class="usecase-icon">🏢</span>
+                            </div>
+                            <span class="usecase-tag">ENTERPRISE</span>
+                        </div>
+                        <h3>Scale Your Best People</h3>
+                        <p>Your top engineer handles 5 mentees. Their AI persona handles 5,000. Clone your organization's best minds to onboard, train, and mentor at infinite scale — in their own voice and expertise.</p>
+                    </div>
+
+                    <!-- Use Case 6: Public Figures -->
+                    <div class="usecase-card">
+                        <div class="usecase-header">
+                            <div class="usecase-icon-wrap">
+                                <span class="usecase-icon">🎭</span>
+                            </div>
+                            <span class="usecase-tag">PUBLIC FIGURES</span>
+                        </div>
+                        <h3>Interactive Fan Experiences</h3>
+                        <p>Authors, thought leaders, motivational speakers — let your audience talk to your AI persona. Answer every question, reach every fan, in your own voice and personality. Scale yourself infinitely.</p>
+                    </div>
+
+                    <!-- Use Case 7: Healthcare -->
+                    <div class="usecase-card">
+                        <div class="usecase-header">
+                            <div class="usecase-icon-wrap">
+                                <span class="usecase-icon">🏥</span>
+                            </div>
+                            <span class="usecase-tag">HEALTHCARE</span>
+                        </div>
+                        <h3>Specialist Consultation Anywhere</h3>
+                        <p>Clone top medical specialists' diagnostic reasoning from their case presentations and publications. Bring expert-level medical insight to underserved regions where specialists are unavailable.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture & Pipeline Section -->
+    <section class="section unified-pipeline" id="architecture">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// ARCHITECTURE & PIPELINE</span>
+                <h2 class="section-title">From Raw Data to<br><span class="gradient-text">Living Persona</span></h2>
+                <p class="section-subtitle">A state-of-the-art 6-stage neural fusion pipeline powered by 100% open-source local infrastructure.</p>
+            </div>
+
+            <div class="roadmap-container">
+                <div class="roadmap-timeline"></div>
+                
+                <!-- Stage 1 -->
+                <div class="roadmap-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-dot">📥</div>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="step-meta">STAGE 01 — INPUT</div>
+                        <h3 class="step-title">Multi-Source Ingestion</h3>
+                        <p class="step-desc">Videos, speeches, papers, books, podcasts — any form of a person's intellectual output.</p>
+                        <div class="step-tags"><span>🎬 Video</span><span>🎙️ Audio</span><span>📄 Text</span></div>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="roadmap-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-dot">⚡</div>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="step-meta">STAGE 02 — SPEECH RECOGNITION</div>
+                        <h3 class="step-title">Intelligent Transcription</h3>
+                        <p class="step-desc">Neural Speech-to-Text via state-of-the-art automatic speech recognition. Processes audio & video with near-human accuracy.</p>
+                        <div class="step-tags"><span>🗣️ Speech→Text</span><span>📖 OCR</span><span>99+ languages</span></div>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="roadmap-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-dot">🗂️</div>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="step-meta">STAGE 03 — KNOWLEDGE STRUCTURING</div>
+                        <h3 class="step-title">Knowledge Mapping</h3>
+                        <p class="step-desc">Deep semantic indexing, advanced chunking strategies, and synthetic Q&A pair generation to capture precise reasoning paths.</p>
+                        <div class="step-tags"><span>🧩 Chunking</span><span>💬 Q&A Pairs</span><span>🧠 Vector DB</span></div>
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="roadmap-step featured-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse featured-pulse"></div>
+                        <div class="marker-dot featured-dot">🧠</div>
+                    </div>
+                    <div class="roadmap-content featured-content">
+                        <div class="step-meta featured-meta">STAGE 04 — PERSONA ENGINE</div>
+                        <h3 class="step-title">Mind Transfer</h3>
+                        <p class="step-desc">A frontier large language model, surgically fine-tuned on a person's complete knowledge corpus. Captures reasoning, vocabulary, analogies, and personality.</p>
+                        <div class="step-tags"><span class="featured-tag">🔥 LLM Fine-Tune</span><span class="featured-tag">GPUs</span></div>
+                    </div>
+                </div>
+
+                <!-- Stage 5 -->
+                <div class="roadmap-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-dot">🎤</div>
+                    </div>
+                    <div class="roadmap-content">
+                        <div class="step-meta">STAGE 05 — VOICE SYNTHESIS</div>
+                        <h3 class="step-title">Voice DNA Extraction</h3>
+                        <p class="step-desc">Neural Voice Cloning replicates any voice from just 30 seconds of audio. Replicates pitch, tone, pace, and speech mannerisms with stunning fidelity.</p>
+                        <div class="step-tags"><span>🔊 30s Audio</span><span>🧬 Clone</span><span>17 languages</span></div>
+                    </div>
+                </div>
+
+                <!-- Stage 6 -->
+                <div class="roadmap-step output-step">
+                    <div class="roadmap-marker">
+                        <div class="marker-pulse output-pulse"></div>
+                        <div class="marker-dot output-dot">👤</div>
+                    </div>
+                    <div class="roadmap-content output-content">
+                        <div class="step-meta output-meta">STAGE 06 — OUTPUT</div>
+                        <h3 class="step-title">Real-Time Persona Fusion</h3>
+                        <p class="step-desc">A fully interactive digital twin that thinks, speaks, and responds exactly like the real human. Indistinguishable.</p>
+                        <div class="step-tags"><span class="output-tag">🎙️→🧠→🔊</span><span class="output-tag">⚡ Live 24/7</span><span class="output-tag">🧠 Same Mind</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infra from previous tech section -->
+            <div class="infra-showcase">
+                <div class="infra-header">
+                    <span class="infra-label">INFRASTRUCTURE</span>
+                    <div class="infra-line"></div>
+                </div>
+                <div class="infra-orbit">
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">🔥</span><span class="infra-node-text">NVIDIA A100 GPUs</span></div></div>
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">🏛️</span><span class="infra-node-text">HPC IIT Delhi</span></div></div>
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">🐍</span><span class="infra-node-text">PyTorch 2.x</span></div></div>
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">🤗</span><span class="infra-node-text">HuggingFace</span></div></div>
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">🎛️</span><span class="infra-node-text">Gradio</span></div></div>
+                    <div class="infra-node"><div class="infra-node-inner"><div class="infra-node-glow"></div><span class="infra-node-icon">⚙️</span><span class="infra-node-text">Flash Attention 2</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="section demo" id="demo">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// EXPERIENCE IT</span>
+                <h2 class="section-title">See the Persona<br><span class="gradient-text">Come Alive</span></h2>
+            </div>
+            <div class="demo-container">
+                <div class="demo-window">
+                    <div class="demo-titlebar">
+                        <div class="demo-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+                        <span class="demo-title">EchoMind Voice Interface — Live Session</span>
+                    </div>
+                    
+                    <div class="demo-body">
+                        
+                        <!-- User Input -->
+                        <div class="chat-block user-block">
+                            <div class="chat-sidebar">
+                                <div class="chat-avatar student-avatar">
+                                    <span>🧑‍🎓</span>
+                                </div>
+                            </div>
+                            <div class="chat-content">
+                                <div class="chat-name">YOU (Voice Input)</div>
+                                <div class="chat-bubble user-bubble">
+                                    "Professor, can you explain how quicksort's partitioning works?"
+                                </div>
+                                <div class="chat-waveform user-wave">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Processing Steps -->
+                        <div class="chat-processing">
+                            <div class="proc-step">
+                                <span class="proc-icon">🎙️</span>
+                                <span class="proc-text">Speech-to-Text</span>
+                                <span class="proc-check">✓</span>
+                            </div>
+                            <div class="proc-step">
+                                <span class="proc-icon">🧠</span>
+                                <span class="proc-text">LLM Inference</span>
+                                <span class="proc-check">✓</span>
+                            </div>
+                            <div class="proc-step">
+                                <span class="proc-icon">🗣️</span>
+                                <span class="proc-text">Voice Synthesis</span>
+                                <span class="proc-check">✓</span>
+                            </div>
+                        </div>
+
+                        <!-- AI Output -->
+                        <div class="chat-block ai-block">
+                            <div class="chat-sidebar">
+                                <div class="chat-avatar prof-avatar">
+                                    <span>👨‍🏫</span>
+                                </div>
+                            </div>
+                            <div class="chat-content">
+                                <div class="chat-name">PROF. SHARMA (AI Clone — Voice Output)</div>
+                                <div class="chat-bubble ai-bubble" id="typewriter-text">
+                                    Excellent question! So, in quicksort, partitioning is the heart of the algorithm. Think of it like this — you pick a pivot element, say the last element of the array. Then you walk through the array with two pointers. One pointer tracks where the next "small" element should go, and the other scans left to right. Whenever you find an element smaller than the pivot, you swap it to the left side. After one full pass, the pivot ends up exactly in its correct sorted position. Everything to its left is smaller, everything to its right is larger. That's the beauty of it — one partition call places one element perfectly. Then you recurse on both halves.
+                                </div>
+                                <div class="chat-waveform ai-wave">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="demo-metrics">
+                    <div class="demo-metric-card">
+                        <div class="metric-num">127<span class="metric-unit">ms</span></div>
+                        <div class="metric-name">STT Latency</div>
+                    </div>
+                    <div class="demo-metric-card">
+                        <div class="metric-num">340<span class="metric-unit">ms</span></div>
+                        <div class="metric-name">LLM Inference</div>
+                    </div>
+                    <div class="demo-metric-card">
+                        <div class="metric-num">89<span class="metric-unit">ms</span></div>
+                        <div class="metric-name">Voice Synthesis</div>
+                    </div>
+                    <div class="demo-metric-card">
+                        <div class="metric-num">94<span class="metric-unit">%</span></div>
+                        <div class="metric-name">Voice Similarity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="section founder" id="founder">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">// FOUNDED & BUILT BY</span>
+                <h2 class="section-title"><span class="gradient-text">Atharva Agrawal</span></h2>
+            </div>
+            <div class="founder-card">
+                <div class="founder-visual">
+                    <div class="founder-avatar-ring">
+                        <div class="founder-ring r1"></div>
+                        <div class="founder-ring r2"></div>
+                        <div class="founder-avatar"><span>A</span></div>
+                    </div>
+                </div>
+                <div class="founder-info">
+                    <h3 class="founder-name">Atharva Agrawal</h3>
+                    <p class="founder-college">B.Tech Electrical Engineering, IIT Delhi</p>
+                    <p class="founder-bio">Architect of EchoMind — a full-stack cognitive system built from raw data pipelines to persona alignment engines and real-time neural voice synthesis.</p>
+                    <div class="founder-tags">
+                        <span class="f-tag">Deep Learning</span><span class="f-tag-sep">•</span>
+                        <span class="f-tag">LLM Fine-Tuning</span><span class="f-tag-sep">•</span>
+                        <span class="f-tag">Speech AI</span><span class="f-tag-sep">•</span>
+                        <span class="f-tag">Systems Engineering</span><span class="f-tag-sep">•</span>
+                        <span class="f-tag">Scalable Intelligence Infrastructure</span>
+                    </div>
+                    <div class="founder-quote">
+                        <span class="quote-mark">"</span>
+                        <p>Knowledge should not die in silence. EchoMind exists to liberate it — permanently.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta-section">
+        <div class="container cta-container">
+            <h2 class="cta-title">The future of human knowledge<br>is <span class="cta-highlight">immortal.</span></h2>
+            <p class="cta-subtitle">Open-source. Built in India. Digitizing Human Intelligence.</p>
+            <a href="#demo" class="btn btn-cta">
+                <span class="btn-text">EXPERIENCE ECHOMIND</span>
+                <span class="btn-icon">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <span class="footer-icon">◈</span><span class="footer-brand">ECHO<span class="footer-brand-accent">MIND</span></span>
+            </div>
+            <p class="footer-mission">Cloning minds. Preserving knowledge. Democratizing expertise.</p>
+            <div class="footer-links">
+                <a href="#about">About</a><span class="dot">·</span>
+                <a href="#usecases">Use Cases</a><span class="dot">·</span>
+                <a href="#architecture">Pipeline</a><span class="dot">·</span>
+                <a href="#demo">Demo</a>
+            </div>
+            <p class="footer-credits">Founded by Atharva Agrawal <span class="dot">·</span> IIT Delhi <span class="dot">·</span> 2026</p>
+            <p class="footer-disclaimer">100% open source <span class="dot">·</span> All models run locally <span class="dot">·</span> No data leaves the server <span class="dot">·</span> Made in India <span class="in-badge">IN</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
